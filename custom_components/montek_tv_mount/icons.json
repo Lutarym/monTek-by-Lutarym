@@ -1,0 +1,17 @@
+{
+  "entity": {
+    "button": {
+      "move_up": {"default": "mdi:arrow-up-bold"},
+      "move_down": {"default": "mdi:arrow-down-bold"},
+      "stop": {"default": "mdi:stop"},
+      "default_position": {"default": "mdi:television"},
+      "center_position": {"default": "mdi:format-horizontal-align-center"},
+      "recall_position_1": {"default": "mdi:numeric-1-box"},
+      "recall_position_2": {"default": "mdi:numeric-2-box"},
+      "recall_position_3": {"default": "mdi:numeric-3-box"},
+      "save_position_1": {"default": "mdi:content-save"},
+      "save_position_2": {"default": "mdi:content-save"},
+      "save_position_3": {"default": "mdi:content-save"}
+    }
+  }
+}

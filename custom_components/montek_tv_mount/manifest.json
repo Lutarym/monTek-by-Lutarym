@@ -1,0 +1,13 @@
+{
+  "domain": "montek_tv_mount",
+  "name": "monTek by Lutarym",
+  "codeowners": ["@Lutarym"],
+  "config_flow": true,
+  "documentation": "https://github.com/Lutarym/monTek-by-Lutarym",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/Lutarym/monTek-by-Lutarym/issues",
+  "loggers": ["tinytuya"],
+  "requirements": ["tinytuya>=1.21.0,<2"],
+  "version": "1.0.0"
+}

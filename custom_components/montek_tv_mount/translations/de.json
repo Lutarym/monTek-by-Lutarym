@@ -1,0 +1,118 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "monTEK TV-Halterung einrichten",
+        "description": "Die Verbindung läuft nur über das lokale Netzwerk. Zur Prüfung wird der Status gelesen, die Halterung bewegt sich dabei nicht.",
+        "data": {
+          "host": "IP-Adresse",
+          "device_id": "Geräte-ID",
+          "local_key": "Local Key"
+        },
+        "data_description": {
+          "host": "Vergib der Halterung im Router am besten eine feste IP-Adresse.",
+          "local_key": "16 Zeichen, auf der Tuya IoT Platform im Feld result.local_key von „Query Device Details“."
+        }
+      },
+      "reconfigure": {
+        "title": "Verbindungsdaten ändern",
+        "data": {
+          "host": "IP-Adresse",
+          "local_key": "Local Key"
+        },
+        "data_description": {
+          "host": "Vergib der Halterung im Router am besten eine feste IP-Adresse.",
+          "local_key": "16 Zeichen, auf der Tuya IoT Platform im Feld result.local_key von „Query Device Details“."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Local Key prüfen",
+        "description": "Die Halterung hat den verschlüsselten Verbindungsaufbau nicht abgeschlossen. Meist ist der Local Key veraltet, etwa nach erneutem Koppeln in der App. Ist der Key noch richtig, kann auch eine andere App die Verbindung belegen; dann verbindet sich die Integration von selbst wieder.",
+        "data": {
+          "local_key": "Local Key"
+        },
+        "data_description": {
+          "local_key": "16 Zeichen, auf der Tuya IoT Platform im Feld result.local_key von „Query Device Details“."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Die Halterung ist unter dieser Adresse nicht erreichbar.",
+      "invalid_auth": "Der verschlüsselte Verbindungsaufbau ist fehlgeschlagen. Prüfe den Local Key und schließe andere Apps, die auf die Halterung zugreifen.",
+      "invalid_key_length": "Der Local Key muss genau 16 Zeichen haben.",
+      "unexpected_response": "Das Gerät antwortet, liefert aber nicht die Daten einer monTEK-Halterung.",
+      "unknown": "Unerwarteter Fehler. Details stehen im Protokoll."
+    },
+    "abort": {
+      "already_configured": "Diese Halterung ist bereits eingerichtet.",
+      "already_in_progress": "Diese Halterung wird gerade eingerichtet.",
+      "reauth_successful": "Der Local Key wurde aktualisiert.",
+      "reconfigure_successful": "Die Verbindungsdaten wurden aktualisiert."
+    }
+  },
+  "entity": {
+    "button": {
+      "move_up": {
+        "name": "Hoch"
+      },
+      "move_down": {
+        "name": "Runter"
+      },
+      "stop": {
+        "name": "Stopp"
+      },
+      "default_position": {
+        "name": "Standardposition"
+      },
+      "center_position": {
+        "name": "Mittelposition"
+      },
+      "recall_position_1": {
+        "name": "Speicherposition 1 aufrufen"
+      },
+      "recall_position_2": {
+        "name": "Speicherposition 2 aufrufen"
+      },
+      "recall_position_3": {
+        "name": "Speicherposition 3 aufrufen"
+      },
+      "save_position_1": {
+        "name": "Speicherposition 1 speichern"
+      },
+      "save_position_2": {
+        "name": "Speicherposition 2 speichern"
+      },
+      "save_position_3": {
+        "name": "Speicherposition 3 speichern"
+      }
+    },
+    "binary_sensor": {
+      "fault_1": {
+        "name": "Fehler 1 (System zurücksetzen)"
+      },
+      "fault_2": {
+        "name": "Fehler 2 (Service kontaktieren)"
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_key": {
+      "message": "Der verschlüsselte Verbindungsaufbau mit der Halterung ist fehlgeschlagen. Der Local Key ist falsch oder die Halterung ist gerade belegt."
+    },
+    "update_failed": {
+      "message": "Der Status der Halterung konnte nicht gelesen werden: {error}"
+    },
+    "command_not_sent": {
+      "message": "Die Halterung ist nicht erreichbar. Der Befehl wurde nicht gesendet: {error}"
+    },
+    "command_unconfirmed": {
+      "message": "Der Befehl wurde gesendet, aber nicht bestätigt. Die Halterung kann ihn trotzdem ausgeführt haben."
+    },
+    "command_rejected": {
+      "message": "Die Halterung hat den Befehl abgelehnt: {error}"
+    },
+    "command_failed": {
+      "message": "Der Befehl ist fehlgeschlagen: {error}"
+    }
+  }
+}

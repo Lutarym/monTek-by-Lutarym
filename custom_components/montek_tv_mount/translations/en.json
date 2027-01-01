@@ -1,0 +1,118 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up monTEK TV mount",
+        "description": "The connection only uses the local network. To check it, the status is read; the mount does not move.",
+        "data": {
+          "host": "IP address",
+          "device_id": "Device ID",
+          "local_key": "Local key"
+        },
+        "data_description": {
+          "host": "Preferably give the mount a fixed IP address in your router.",
+          "local_key": "16 characters, from the result.local_key field of \"Query Device Details\" on the Tuya IoT Platform."
+        }
+      },
+      "reconfigure": {
+        "title": "Change connection data",
+        "data": {
+          "host": "IP address",
+          "local_key": "Local key"
+        },
+        "data_description": {
+          "host": "Preferably give the mount a fixed IP address in your router.",
+          "local_key": "16 characters, from the result.local_key field of \"Query Device Details\" on the Tuya IoT Platform."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Check the local key",
+        "description": "The mount did not complete the encrypted handshake. Usually the local key is outdated, for example after pairing again in the app. If the key is still right, another app may be using the connection; the integration then reconnects by itself.",
+        "data": {
+          "local_key": "Local key"
+        },
+        "data_description": {
+          "local_key": "16 characters, from the result.local_key field of \"Query Device Details\" on the Tuya IoT Platform."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The mount cannot be reached at this address.",
+      "invalid_auth": "The encrypted handshake failed. Check the local key and close other apps that use the mount.",
+      "invalid_key_length": "The local key must have exactly 16 characters.",
+      "unexpected_response": "The device answers, but does not report the data of a monTEK mount.",
+      "unknown": "Unexpected error. See the log for details."
+    },
+    "abort": {
+      "already_configured": "This mount is already set up.",
+      "already_in_progress": "This mount is already being set up.",
+      "reauth_successful": "The local key was updated.",
+      "reconfigure_successful": "The connection data was updated."
+    }
+  },
+  "entity": {
+    "button": {
+      "move_up": {
+        "name": "Up"
+      },
+      "move_down": {
+        "name": "Down"
+      },
+      "stop": {
+        "name": "Stop"
+      },
+      "default_position": {
+        "name": "Default position"
+      },
+      "center_position": {
+        "name": "Center position"
+      },
+      "recall_position_1": {
+        "name": "Recall position 1"
+      },
+      "recall_position_2": {
+        "name": "Recall position 2"
+      },
+      "recall_position_3": {
+        "name": "Recall position 3"
+      },
+      "save_position_1": {
+        "name": "Save position 1"
+      },
+      "save_position_2": {
+        "name": "Save position 2"
+      },
+      "save_position_3": {
+        "name": "Save position 3"
+      }
+    },
+    "binary_sensor": {
+      "fault_1": {
+        "name": "Fault 1 (reset system)"
+      },
+      "fault_2": {
+        "name": "Fault 2 (contact service)"
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_key": {
+      "message": "The encrypted handshake with the mount failed. The local key is wrong or the mount is busy."
+    },
+    "update_failed": {
+      "message": "The status of the mount could not be read: {error}"
+    },
+    "command_not_sent": {
+      "message": "The mount cannot be reached. The command was not sent: {error}"
+    },
+    "command_unconfirmed": {
+      "message": "The command was sent but not confirmed. The mount may still have executed it."
+    },
+    "command_rejected": {
+      "message": "The mount rejected the command: {error}"
+    },
+    "command_failed": {
+      "message": "The command failed: {error}"
+    }
+  }
+}
