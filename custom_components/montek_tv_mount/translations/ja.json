@@ -1,0 +1,118 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "monTEKテレビマウントの設定",
+        "description": "接続にはローカルネットワークのみを使用します。確認のために状態を読み取りますが、マウントは動きません。",
+        "data": {
+          "host": "IPアドレス",
+          "device_id": "デバイスID",
+          "local_key": "Local Key"
+        },
+        "data_description": {
+          "host": "ルーターでマウントに固定IPアドレスを割り当てることをおすすめします。",
+          "local_key": "16文字。Tuya IoT Platformの「Query Device Details」のresult.local_keyフィールドにあります。"
+        }
+      },
+      "reconfigure": {
+        "title": "接続情報の変更",
+        "data": {
+          "host": "IPアドレス",
+          "local_key": "Local Key"
+        },
+        "data_description": {
+          "host": "ルーターでマウントに固定IPアドレスを割り当てることをおすすめします。",
+          "local_key": "16文字。Tuya IoT Platformの「Query Device Details」のresult.local_keyフィールドにあります。"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Local Keyの確認",
+        "description": "マウントとの暗号化接続を確立できませんでした。多くの場合、アプリで再ペアリングした後などにLocal Keyが古くなっています。キーが正しい場合は、別のアプリが接続を使用している可能性があり、その場合は自動的に再接続されます。",
+        "data": {
+          "local_key": "Local Key"
+        },
+        "data_description": {
+          "local_key": "16文字。Tuya IoT Platformの「Query Device Details」のresult.local_keyフィールドにあります。"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "このアドレスのマウントに接続できません。",
+      "invalid_auth": "暗号化接続の確立に失敗しました。Local Keyを確認し、マウントを使用している他のアプリを閉じてください。",
+      "invalid_key_length": "Local Keyは正確に16文字である必要があります。",
+      "unexpected_response": "デバイスは応答しますが、monTEKマウントのデータではありません。",
+      "unknown": "予期しないエラーです。詳細はログを確認してください。"
+    },
+    "abort": {
+      "already_configured": "このマウントはすでに設定されています。",
+      "already_in_progress": "このマウントは現在設定中です。",
+      "reauth_successful": "Local Keyを更新しました。",
+      "reconfigure_successful": "接続情報を更新しました。"
+    }
+  },
+  "entity": {
+    "button": {
+      "move_up": {
+        "name": "上げる"
+      },
+      "move_down": {
+        "name": "下げる"
+      },
+      "stop": {
+        "name": "停止"
+      },
+      "default_position": {
+        "name": "標準位置"
+      },
+      "center_position": {
+        "name": "中央位置"
+      },
+      "recall_position_1": {
+        "name": "メモリー位置1を呼び出す"
+      },
+      "recall_position_2": {
+        "name": "メモリー位置2を呼び出す"
+      },
+      "recall_position_3": {
+        "name": "メモリー位置3を呼び出す"
+      },
+      "save_position_1": {
+        "name": "メモリー位置1に保存"
+      },
+      "save_position_2": {
+        "name": "メモリー位置2に保存"
+      },
+      "save_position_3": {
+        "name": "メモリー位置3に保存"
+      }
+    },
+    "binary_sensor": {
+      "fault_1": {
+        "name": "異常1(システムをリセット)"
+      },
+      "fault_2": {
+        "name": "異常2(サービスに連絡)"
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_key": {
+      "message": "マウントとの暗号化接続の確立に失敗しました。Local Keyが間違っているか、マウントが使用中です。"
+    },
+    "update_failed": {
+      "message": "マウントの状態を読み取れませんでした: {error}"
+    },
+    "command_not_sent": {
+      "message": "マウントに接続できません。コマンドは送信されませんでした: {error}"
+    },
+    "command_unconfirmed": {
+      "message": "コマンドは送信されましたが、確認応答がありません。マウントは実行した可能性があります。"
+    },
+    "command_rejected": {
+      "message": "マウントがコマンドを拒否しました: {error}"
+    },
+    "command_failed": {
+      "message": "コマンドに失敗しました: {error}"
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configurer le support TV monTEK",
+        "description": "La connexion passe uniquement par le réseau local. Pour la vérifier, l'état est lu ; le support ne bouge pas.",
+        "data": {
+          "host": "Adresse IP",
+          "device_id": "ID de l'appareil",
+          "local_key": "Local Key"
+        },
+        "data_description": {
+          "host": "Attribuez de préférence une adresse IP fixe au support dans votre routeur.",
+          "local_key": "16 caractères, dans le champ result.local_key de « Query Device Details » sur la Tuya IoT Platform."
+        }
+      },
+      "reconfigure": {
+        "title": "Modifier les données de connexion",
+        "data": {
+          "host": "Adresse IP",
+          "local_key": "Local Key"
+        },
+        "data_description": {
+          "host": "Attribuez de préférence une adresse IP fixe au support dans votre routeur.",
+          "local_key": "16 caractères, dans le champ result.local_key de « Query Device Details » sur la Tuya IoT Platform."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Vérifier la Local Key",
+        "description": "Le support n'a pas terminé l'établissement de la connexion chiffrée. Le plus souvent, la Local Key est périmée, par exemple après un nouvel appairage dans l'application. Si elle est toujours correcte, une autre application occupe peut-être la connexion ; l'intégration se reconnecte alors d'elle-même.",
+        "data": {
+          "local_key": "Local Key"
+        },
+        "data_description": {
+          "local_key": "16 caractères, dans le champ result.local_key de « Query Device Details » sur la Tuya IoT Platform."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Le support est injoignable à cette adresse.",
+      "invalid_auth": "L'établissement de la connexion chiffrée a échoué. Vérifiez la Local Key et fermez les autres applications qui accèdent au support.",
+      "invalid_key_length": "La Local Key doit comporter exactement 16 caractères.",
+      "unexpected_response": "L'appareil répond, mais ne fournit pas les données d'un support monTEK.",
+      "unknown": "Erreur inattendue. Consultez le journal pour plus de détails."
+    },
+    "abort": {
+      "already_configured": "Ce support est déjà configuré.",
+      "already_in_progress": "Ce support est en cours de configuration.",
+      "reauth_successful": "La Local Key a été mise à jour.",
+      "reconfigure_successful": "Les données de connexion ont été mises à jour."
+    }
+  },
+  "entity": {
+    "button": {
+      "move_up": {
+        "name": "Monter"
+      },
+      "move_down": {
+        "name": "Descendre"
+      },
+      "stop": {
+        "name": "Arrêt"
+      },
+      "default_position": {
+        "name": "Position par défaut"
+      },
+      "center_position": {
+        "name": "Position centrale"
+      },
+      "recall_position_1": {
+        "name": "Rappeler la position 1"
+      },
+      "recall_position_2": {
+        "name": "Rappeler la position 2"
+      },
+      "recall_position_3": {
+        "name": "Rappeler la position 3"
+      },
+      "save_position_1": {
+        "name": "Enregistrer la position 1"
+      },
+      "save_position_2": {
+        "name": "Enregistrer la position 2"
+      },
+      "save_position_3": {
+        "name": "Enregistrer la position 3"
+      }
+    },
+    "binary_sensor": {
+      "fault_1": {
+        "name": "Défaut 1 (réinitialiser le système)"
+      },
+      "fault_2": {
+        "name": "Défaut 2 (contacter le service)"
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_key": {
+      "message": "L'établissement de la connexion chiffrée avec le support a échoué. La Local Key est incorrecte ou le support est occupé."
+    },
+    "update_failed": {
+      "message": "L'état du support n'a pas pu être lu : {error}"
+    },
+    "command_not_sent": {
+      "message": "Le support est injoignable. La commande n'a pas été envoyée : {error}"
+    },
+    "command_unconfirmed": {
+      "message": "La commande a été envoyée, mais pas confirmée. Le support l'a peut-être tout de même exécutée."
+    },
+    "command_rejected": {
+      "message": "Le support a refusé la commande : {error}"
+    },
+    "command_failed": {
+      "message": "La commande a échoué : {error}"
+    }
+  }
+}
