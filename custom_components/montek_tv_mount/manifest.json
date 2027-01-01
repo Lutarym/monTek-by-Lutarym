@@ -9,5 +9,5 @@
   "issue_tracker": "https://github.com/Lutarym/monTek-by-Lutarym/issues",
   "loggers": ["tinytuya"],
   "requirements": ["tinytuya>=1.21.0,<2"],
-  "version": "1.0.2"
+  "version": "1.1.0"
 }
