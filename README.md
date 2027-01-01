@@ -1,5 +1,7 @@
 # monTek by Lutarym
 
+**Deutsch** | [English](README.en.md) | [Français](README.fr.md) | [Español](README.es.md) | [日本語](README.ja.md)
+
 Home-Assistant-Integration für die elektrische monTEK-TV-Deckenhalterung. Steuert die Halterung direkt über das lokale Netzwerk (Tuya-Protokoll 3.5, TinyTuya), ohne Tuya-Cloud.
 
 ## Installation
@@ -92,6 +94,8 @@ Den Wert ohne Anführungszeichen übernehmen. Er hat genau 16 Zeichen und kann S
 | Mittelposition | 103 | `recall_home` |
 | Speicherposition 1–3 aufrufen | 103 | `recall1`–`recall3` |
 | Speicherposition 1–3 speichern | 103 | `mem1`–`mem3` |
+
+**Hinweis:** Ob „Standardposition“ funktioniert, kann vom Modell abhängen. An einer Halterung mit der Kennung `P:PLB-M07 T:2025.06` hat die Taste keine Bewegung ausgelöst, alle anderen Tasten funktionieren dort.
 
 Dazu kommen zwei Diagnosesensoren für Fehler 1 und Fehler 2 (DP 105).
 
